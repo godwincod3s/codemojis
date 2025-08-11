@@ -1,0 +1,24 @@
+{
+  "name": "codemojis",
+  "version": "0.1.0",
+  "description": "CodeMojis is an Emoji-powered code formatter CLI, VS Code extension and git pre-commit hook",
+  "bin": {
+    "codemojis": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build",
+    "publish-npm": "npm publish",
+    "build-vsix": "cd src/extension && vsce package",
+    "install-hook": "husky install && husky add .husky/pre-commit 'node ./dist/gitHook.js'"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^4.8.4",
+    "husky": "^8.0.0",
+    "vsce": "^2.10.0",
+    "@types/node": "^18.7.14",
+    "@types/vscode": "^1.60.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "codemojis",
+  "displayName": "Emoji Code Formatter",
+  "description": "Format your code with fun emojis! 😎✨",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "activationEvents": ["onCommand:codemojis.formatCode"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codemojis.formatCode",
+        "title": "Format Code with Emojis"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "typescript": "^4.8.4",
+    "vsce": "^2.10.0"
+  }
+}
